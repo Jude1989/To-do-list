@@ -2,8 +2,10 @@ taches = []
 
 def ajouter_tache():
     tache = input("Entrez la tâche à ajouter : ")
-    taches.append(tache)
-    print(f"Tâche '{tache}' ajoutée à la liste.")
+    #tache = " ".join(tache for tache in tache.split(","))
+    for tache in tache.split(","):
+        taches.append(tache.strip())
+    print(f"Tâche '{tache.strip()}' ajoutée à la liste.")
 
 def afficher_taches():
     if not taches:
@@ -20,7 +22,6 @@ def supprimer_tache(index):
     else:        
         print("Index de tâche invalide.")
 
-ajouter_tache()
 ajouter_tache()
 afficher_taches()
 supprimer_tache(0)
