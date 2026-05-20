@@ -1,69 +1,48 @@
-import task_manager as tm
+from gestionnaire import GestionnaireTaches
 
-tm.charger_taches()
+gestionnaire = GestionnaireTaches()
+gestionnaire.charger_taches()
+gestionnaire.afficher_taches()
+while True:    
+    print("\n --------\n . Menu . \n --------\n")
+    print(" Bienvenue dans votre gestionnaire de tâches: ")
+    print("\n Choisissez un bouton dans le menu proposé svp :) \n")
+    print(" . a. Ajouter tâche ")
+    print(" . b. Afficher tâches ")
+    print(" . c. Supprimer tâche ")
+    print(" . d. Marquer comme terminée ")
+    print(" . e. Quitter \n")
+    
+    choix = input("Entrez votre choix : ")    
+    if choix == "a":  
+        titre = input("Entrez la tâche : ")   
+        gestionnaire.ajouter_tache(titre)
+        gestionnaire.etape_suivante()
+    elif choix == "b":
+        print("\n")
+        gestionnaire.afficher_taches()
+        gestionnaire.etape_suivante()
+    elif choix == "c":
+        print("\n")
+        gestionnaire.afficher_taches()
+        index = int(input("Entrez le numéro de la tâche à supprimer : ")) - 1
+        gestionnaire.supprimer_tache(index)
+        gestionnaire.etape_suivante()
+    elif choix == "d":
+        print("\n")
+        gestionnaire.afficher_taches()
+        index = int(input("Entrez le numéro de la tâche à marquer comme terminée : ")) - 1
+        gestionnaire.marquer_tache_terminee(index)
+        gestionnaire.etape_suivante()
+    elif choix == "e":
+        print("\n")
+        print("Au revoir!\n")
+        break
+    else:
+        print("\n")
+        print("Choix invalide. Veuillez réessayer.")
 
-while True:
-        print("\n --------\n . Menu . \n --------\n")
-        print(" . Choisissez un bouton dans le menu proposé svp :) \n")
-        print(" . a. Ajouter tâche ")
-        print(" . b. Afficher tâches ")
-        print(" . c. Supprimer tâche ")
-        print(" . d. Quitter \n")
-
-        choix = input("Entrez votre choix : ")
-
-        if choix == "a":
-            tm.ajouter_tache()
-            input_1_1 = input("\nVoulez-vous retourner au menu principal ? (y/n) : ")
-            if input_1_1.lower() == "y":
-                continue
-            elif input_1_1.lower() == "n":
-                print("Au revoir!")
-                break
-            else:
-                print("Choix invalide. Retour au menu principal.")
-                continue
-        elif choix == "b":
-            tm.afficher_taches()
-            input_2_1 = input("\nVoulez-vous retourner au menu principal ? (y/n) : ")
-            if input_2_1.lower() == "y":
-                continue
-            elif input_2_1.lower() == "n":
-                print("Au revoir!")
-                break
-            else:
-                print("Choix invalide. Retour au menu principal.")
-                continue
-        elif choix == "c":
-            tm.supprimer_tache()
-            input_3_1 = input("\nVoulez-vous retourner au menu principal ? (y/n) : ")
-            if input_3_1.lower() == "y":
-                continue
-            elif input_3_1.lower() == "n":
-                print("Au revoir!")
-                break
-            else:
-                print("Choix invalide. Retour au menu principal.")
-                continue
-        elif choix == "d":
-            print("Au revoir!")
-            break
-        else:
-            print("Choix invalide. Veuillez réessayer.")
-     
-
-
-
-
-
-# # Ajouter des tâches
-# tm.ajouter_tache()
-
-# # Afficher les tâches
-# tm.afficher_taches()
-
-# # Supprimer une tâche (par exemple, la première tâche)
-# tm.supprimer_tache()
-
-# # Afficher les tâches après suppression
-# tm.afficher_taches()
+# Plusieurs facons de creer une instance de la classe :
+# 1) appeler la classe Tache :tache1 = Tache("Faire les courses")
+# 2) creer une 2eme classe GestionnaireTaches, et ajouter une instance de la classe Tache dans une instance de la classe GestionnaireTache, puis affecter cette instance à une variable, en appeler une fonction Python sur l'instance de classe GestionnaireTaches : tache_supprimee = self.taches.pop(index)
+# 3) creer une 2eme classe GestionnaireTaches, et ajouter une instance de la classe Tache dans une instance de la classe GestionnaireTache, puis, puis designer l'instance de la classe Tache en l'indexer : self.taches[index].marquer_terminee()

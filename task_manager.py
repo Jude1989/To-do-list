@@ -3,23 +3,24 @@ import json as js
 taches = []
 
 def sauvegarder_taches():
-    with open("taches.json", "w") as fichier:
+    with open("taches.json", "w", encoding="utf-8") as fichier:
         js.dump(taches, fichier, ensure_ascii = False, indent = 4)
 
 def ajouter_tache():
     input_tache = input("\nEntrez la tâche à ajouter : \n\n")
     for tache in input_tache.split(","):
-        taches.append(tache.strip())
-        print(f"\nTâche '{tache.strip()}' ajoutée à la liste.")
-        sauvegarder_taches()
+        tache = tache.strip()
+        if tache:
+            taches.append(tache)
+            print(f"\nTâche '{tache.strip()}' ajoutée à la liste.")
+    sauvegarder_taches()
 
 def afficher_taches():
     if not taches:
         print("Aucune tâche dans la liste.")
     else:
-        print("\n*** Liste des tâches : ***\n")
         for i, tache in enumerate(taches, start=1):
-            print(f"o {i}. {tache}")
+            print(f"{i}. {tache}")
 
 def supprimer_tache():
     afficher_taches()
@@ -46,3 +47,14 @@ def charger_taches():
             taches = js.load(fichier)
     except FileNotFoundError:
         taches = []
+
+def etape_suivante():
+    while True:
+        input1 = input("\nVoulez-vous retourner au menu principal ? (y/n) :")
+        if input1.lower() == "y":
+            return True # sortir de fonction correctement sans sortir de boucle de programme main.py
+        elif input1.lower() == "n": 
+            print("Au revoir!")
+            exit() # exit du l'application
+        else:
+            print("\nChoix invalide. Veuillez entrer 'y' pour oui ou 'n' pour non.")
