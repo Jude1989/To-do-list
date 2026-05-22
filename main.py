@@ -3,23 +3,33 @@ from gestionnaire import GestionnaireTaches
 gestionnaire = GestionnaireTaches() 
 gestionnaire.charger_taches() 
 
-# Fonctions utilitaires
+# ============= Fonctions utilitaires ================
 
 def pause():
     input("\nAppuyez sur Entrée pour continuer...")
 
 
 def demande_index():
+
     gestionnaire.afficher_taches()
-    return int(input("Entrez le numéro de la tâche : ")) - 1
+    
+    try:
+        return int(input("\nEntrez le numéro de la tâche : ")) - 1
+    except ValueError:
+        print("\nEntrée invalide.")
+        return None
 
 def afficher_resultat(tache, message_ok):
     if tache:
         print(f"{message_ok}{tache.titre}")
     else:
-        print("Index de tâche invalide.")
+        print("\nIndex de tâche invalide.")
 
-# Actions
+def valider_index(index):
+    return index is not None and 0 <= index < len(gestionnaire.taches)
+
+
+# ============= Actions ================
 
 def ajouter():
     titre = input("Entrez la tâche : ") 
@@ -33,6 +43,11 @@ def ajouter():
 
 def supprimer():
     index = demande_index()
+    if not valider_index(index):
+        print("\nIndex de tâche invalide.")
+        pause()
+        return
+    
     tache = gestionnaire.supprimer_tache(index)
 
     afficher_resultat(
@@ -44,6 +59,11 @@ def supprimer():
 
 def terminee():
     index = demande_index()
+    if not valider_index(index):
+        print("\nIndex de tâche invalide.")
+        pause()
+        return
+    
     tache = gestionnaire.marquer_tache_terminee(index)
 
     afficher_resultat(
@@ -56,8 +76,13 @@ def terminee():
 
 def priorite():
     index = demande_index()
-    print("Choisissez la priorité : 1. Haute 2. Moyenne 3. Basse")
-    priorite_choix = input("Entrez votre choix de priorité (1/2/3) : ").strip()
+    if not valider_index(index):
+        print("\nIndex de tâche invalide.")
+        pause()
+        return
+
+    print("\nChoisissez la priorité : 1. Haute 2. Moyenne 3. Basse")
+    priorite_choix = input("\nEntrez votre choix de priorité (1/2/3) : ").strip()
     priorite_mapping = {"1": "Haute", "2": "Moyenne", "3": "Basse"}
     priorite = priorite_mapping.get(priorite_choix, "Moyenne")
     tache = gestionnaire.marquer_tache_priorite(index, priorite)
@@ -72,8 +97,13 @@ def priorite():
 
 def date_echeance():
     index = demande_index()
-    index_2 = input("Entrez la nouvelle date d'échéance (format AAAAMMJJ) : ")
-    tache = gestionnaire.marquer_tache_date_echeance(index, index_2)
+    if not valider_index(index):
+        print("\nIndex de tâche invalide.")
+        pause()
+        return
+    
+    date_echeance = input("\nEntrez la nouvelle date d'échéance (format AAAAMMJJ) : ")
+    tache = gestionnaire.marquer_tache_date_echeance(index, date_echeance)
 
     afficher_resultat(
         tache,
@@ -84,8 +114,13 @@ def date_echeance():
 
 def description():
     index = demande_index()
-    index_2 = input("Entrez la nouvelle description : ")
-    tache = gestionnaire.marquer_tache_description(index, index_2)
+    if not valider_index(index):
+        print("\nIndex de tâche invalide.")
+        pause()
+        return
+
+    description = input("\nEntrez la nouvelle description : ")
+    tache = gestionnaire.marquer_tache_description(index, description)
     
     afficher_resultat(
         tache,

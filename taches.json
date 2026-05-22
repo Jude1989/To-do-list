@@ -2,29 +2,29 @@
     {
         "titre": " lire",
         "terminee": true,
-        "priorite": "Haute",
+        "priorite": "Basse",
         "date_echeance": "2026-05-21",
-        "description": ""
+        "description": "c'est un livre informatique sur le Big Data"
     },
     {
         "titre": " voyage",
         "terminee": true,
         "priorite": "Haute",
-        "date_echeance": null,
+        "date_echeance": "20260909",
         "description": ""
     },
     {
-        "titre": "tennis",
+        "titre": "lapin lapinou",
+        "terminee": true,
+        "priorite": "Haute",
+        "date_echeance": "20260530",
+        "description": "c'est mon pinpin dont je parle :)"
+    },
+    {
+        "titre": "lapin lapiou 你是我的lapin lapinou",
         "terminee": true,
         "priorite": "Moyenne",
-        "date_echeance": null,
+        "date_echeance": "20260710",
         "description": ""
-    },
-    {
-        "titre": "faire un calin",
-        "terminee": true,
-        "priorite": "Basse",
-        "date_echeance": null,
-        "description": "Le 21 janvier c'est le jour de calin."
     }
 ]
