@@ -1,48 +1,135 @@
 from gestionnaire import GestionnaireTaches
 
-gestionnaire = GestionnaireTaches()
-gestionnaire.charger_taches()
-gestionnaire.afficher_taches()
-while True:    
-    print("\n --------\n . Menu . \n --------\n")
-    print(" Bienvenue dans votre gestionnaire de tâches: ")
-    print("\n Choisissez un bouton dans le menu proposé svp :) \n")
-    print(" . a. Ajouter tâche ")
-    print(" . b. Afficher tâches ")
-    print(" . c. Supprimer tâche ")
-    print(" . d. Marquer comme terminée ")
-    print(" . e. Quitter \n")
-    
-    choix = input("Entrez votre choix : ")    
-    if choix == "a":  
-        titre = input("Entrez la tâche : ")   
-        gestionnaire.ajouter_tache(titre)
-        gestionnaire.etape_suivante()
-    elif choix == "b":
-        print("\n")
-        gestionnaire.afficher_taches()
-        gestionnaire.etape_suivante()
-    elif choix == "c":
-        print("\n")
-        gestionnaire.afficher_taches()
-        index = int(input("Entrez le numéro de la tâche à supprimer : ")) - 1
-        gestionnaire.supprimer_tache(index)
-        gestionnaire.etape_suivante()
-    elif choix == "d":
-        print("\n")
-        gestionnaire.afficher_taches()
-        index = int(input("Entrez le numéro de la tâche à marquer comme terminée : ")) - 1
-        gestionnaire.marquer_tache_terminee(index)
-        gestionnaire.etape_suivante()
-    elif choix == "e":
-        print("\n")
-        print("Au revoir!\n")
-        break
-    else:
-        print("\n")
-        print("Choix invalide. Veuillez réessayer.")
+gestionnaire = GestionnaireTaches() 
+gestionnaire.charger_taches() 
 
-# Plusieurs facons de creer une instance de la classe :
-# 1) appeler la classe Tache :tache1 = Tache("Faire les courses")
-# 2) creer une 2eme classe GestionnaireTaches, et ajouter une instance de la classe Tache dans une instance de la classe GestionnaireTache, puis affecter cette instance à une variable, en appeler une fonction Python sur l'instance de classe GestionnaireTaches : tache_supprimee = self.taches.pop(index)
-# 3) creer une 2eme classe GestionnaireTaches, et ajouter une instance de la classe Tache dans une instance de la classe GestionnaireTache, puis, puis designer l'instance de la classe Tache en l'indexer : self.taches[index].marquer_terminee()
+# Fonctions utilitaires
+
+def pause():
+    input("\nAppuyez sur Entrée pour continuer...")
+
+
+def demande_index():
+    gestionnaire.afficher_taches()
+    return int(input("Entrez le numéro de la tâche : ")) - 1
+
+def afficher_resultat(tache, message_ok):
+    if tache:
+        print(f"{message_ok}{tache.titre}")
+    else:
+        print("Index de tâche invalide.")
+
+# Actions
+
+def ajouter():
+    titre = input("Entrez la tâche : ") 
+    tache = gestionnaire.ajouter_tache(titre) 
+
+    if tache:
+        print(f"\nTâche ajoutée : {titre}")
+
+    pause()
+
+
+def supprimer():
+    index = demande_index()
+    tache = gestionnaire.supprimer_tache(index)
+
+    afficher_resultat(
+        tache, 
+        "Tâche supprimée : "
+        )
+
+    pause()
+
+def terminee():
+    index = demande_index()
+    tache = gestionnaire.marquer_tache_terminee(index)
+
+    afficher_resultat(
+        tache,
+        "Tâche marquée comme terminée : "
+    )
+
+    pause()
+
+
+def priorite():
+    index = demande_index()
+    print("Choisissez la priorité : 1. Haute 2. Moyenne 3. Basse")
+    priorite_choix = input("Entrez votre choix de priorité (1/2/3) : ").strip()
+    priorite_mapping = {"1": "Haute", "2": "Moyenne", "3": "Basse"}
+    priorite = priorite_mapping.get(priorite_choix, "Moyenne")
+    tache = gestionnaire.marquer_tache_priorite(index, priorite)
+    
+    afficher_resultat(
+        tache,
+        "Priorité mise à jour : "
+    )
+
+    pause()
+
+
+def date_echeance():
+    index = demande_index()
+    index_2 = input("Entrez la nouvelle date d'échéance (format AAAAMMJJ) : ")
+    tache = gestionnaire.marquer_tache_date_echeance(index, index_2)
+
+    afficher_resultat(
+        tache,
+        "Date d'échéance mise à jour : "
+    )
+    pause()
+
+
+def description():
+    index = demande_index()
+    index_2 = input("Entrez la nouvelle description : ")
+    tache = gestionnaire.marquer_tache_description(index, index_2)
+    
+    afficher_resultat(
+        tache,
+        "Description mise à jour : "
+    )
+
+    pause()
+
+# Menu interactif pour gérer les tâches
+
+actions = {
+    "a" : ajouter,
+    "b" : lambda: (gestionnaire.afficher_taches(), pause()),
+    "c" : supprimer,    
+    "d" : terminee,
+    "e" : priorite,
+    "f" : date_echeance,
+    "g" : description
+}
+
+
+while True: 
+
+    print("\n --------\n . Menu . \n --------\n") 
+    print(" Bienvenue dans votre gestionnaire de tâches: ") 
+    print("\n Choisissez un bouton dans le menu proposé svp :) \n") 
+    print(" . a. Ajouter tâche ") 
+    print(" . b. Afficher tâches ") 
+    print(" . c. Supprimer tâche ") 
+    print(" . d. Marquer comme terminée ") 
+    print(" . e. Modifier la priorité")
+    print(" . f. Modifier la date d'échéance")
+    print(" . g. Modifier la description")
+    print(" . h. Quitter \n") 
+
+    choix = input("\nEntrez votre choix : ").strip().lower()
+
+    if choix == "h":
+        print("Au revoir!\n") 
+        break
+
+    action = actions.get(choix)
+
+    if action:
+        action()
+    else:
+        print("Choix invalide. Veuillez réessayer.")
